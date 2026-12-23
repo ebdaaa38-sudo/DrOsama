@@ -1,0 +1,16 @@
+/*
+Theme Name: Dr. Osama El-Gebaly Clinic Theme
+Theme URI: https://example.invalid/elgebaly-clinic-theme
+Author: Dr. Osama El-Gebaly Clinic
+Description: Companion presentation-only WordPress theme for the Dr. Osama El-Gebaly Internal Medicine Clinic Management System plugin. Supports Egyptian Arabic (ar-EG, RTL) by default and English (en, LTR), responsive mobile layouts, and theme-portable shortcodes. Requires no paid plugins or external CDN dependencies.
+Version: 1.0.0
+Requires at least: 6.2
+Tested up to: 6.7
+Requires PHP: 8.1
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: elgebaly-clinic-theme
+Tags: medical, healthcare, rtl-language-support, translation-ready, custom-menu, accessibility-ready
+*/
+
+/* Visual styles are enqueued via assets/css/clinic-theme.css in functions.php */

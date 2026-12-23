@@ -1,0 +1,584 @@
+/* ==========================================================================
+   Phase 4 Role-Based Dashboards Stylesheet (Presentation-only, RTL/LTR logical)
+   Extends clinic-theme.css palette (#153B5B, #2584B5, #36A89A, #F7FAFC).
+   ========================================================================== */
+
+.cms-dash-wrap {
+  padding-block: 28px 56px;
+}
+
+.cms-dash-shell {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .cms-dash-shell {
+    grid-template-columns: 248px minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+.cms-dash-sidebar {
+  background: var(--cms-white);
+  border: 1px solid var(--cms-slate-200);
+  border-radius: var(--cms-radius-lg);
+  padding: 18px;
+}
+
+@media (min-width: 1024px) {
+  .cms-dash-sidebar {
+    position: sticky;
+    top: 88px;
+  }
+}
+
+.cms-dash-user {
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--cms-slate-100);
+}
+
+.cms-dash-user-name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--cms-navy);
+  word-break: break-word;
+}
+
+.cms-dash-role-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 6px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(37, 132, 181, 0.1);
+  color: var(--cms-navy);
+}
+
+.cms-dash-role-tag.is-teal {
+  background: rgba(54, 168, 154, 0.14);
+  color: var(--cms-navy);
+}
+
+.cms-dash-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+@media (min-width: 1024px) {
+  .cms-dash-nav {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+}
+
+.cms-dash-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--cms-radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--cms-slate-600);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cms-dash-nav-link:hover {
+  background: var(--cms-canvas);
+  color: var(--cms-navy);
+}
+
+.cms-dash-nav-link.is-active {
+  background: var(--cms-navy);
+  color: var(--cms-white);
+  font-weight: 600;
+}
+
+.cms-dash-nav-link.is-locked {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.cms-dash-count {
+  font-family: var(--cms-font-mono);
+  font-size: 0.75rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(54, 168, 154, 0.18);
+  color: var(--cms-navy);
+}
+
+.cms-dash-nav-link.is-active .cms-dash-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--cms-white);
+}
+
+.cms-dash-sidebar-foot {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cms-slate-100);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.8125rem;
+}
+
+.cms-dash-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.cms-dash-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cms-dash-title {
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  color: var(--cms-navy);
+}
+
+.cms-dash-subtitle {
+  font-size: 0.875rem;
+  color: var(--cms-slate-500);
+}
+
+/* KPI Grid */
+.cms-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (min-width: 768px) {
+  .cms-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cms-kpi-card {
+  background: var(--cms-white);
+  border: 1px solid var(--cms-slate-200);
+  border-radius: var(--cms-radius-md);
+  padding: 18px 20px;
+}
+
+.cms-kpi-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cms-slate-500);
+  margin-bottom: 6px;
+}
+
+.cms-kpi-value {
+  font-family: var(--cms-font-mono);
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--cms-navy);
+  line-height: 1.1;
+}
+
+.cms-kpi-value.is-accent {
+  color: var(--cms-teal-dark);
+}
+
+/* Panels & Tables */
+.cms-panel {
+  background: var(--cms-white);
+  border: 1px solid var(--cms-slate-200);
+  border-radius: var(--cms-radius-lg);
+  padding: 20px;
+}
+
+@media (min-width: 768px) {
+  .cms-panel {
+    padding: 24px;
+  }
+}
+
+.cms-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.cms-panel-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--cms-navy);
+}
+
+.cms-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.cms-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  min-width: 620px;
+}
+
+.cms-table th,
+.cms-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--cms-slate-200);
+  text-align: start;
+  vertical-align: top;
+}
+
+.cms-table th {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--cms-slate-500);
+  background: var(--cms-canvas);
+  white-space: nowrap;
+}
+
+.cms-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.cms-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--cms-slate-100);
+  color: var(--cms-slate-700);
+  white-space: nowrap;
+}
+
+.cms-badge-pending,
+.cms-badge-scheduled {
+  background: var(--cms-warn-bg);
+  color: var(--cms-warn-text);
+}
+
+.cms-badge-confirmed,
+.cms-badge-completed,
+.cms-badge-resolved,
+.cms-badge-active {
+  background: var(--cms-success-bg);
+  color: var(--cms-success-text);
+}
+
+.cms-badge-cancelled,
+.cms-badge-missed,
+.cms-badge-no_show,
+.cms-badge-inactive {
+  background: var(--cms-danger-bg);
+  color: var(--cms-danger-text);
+}
+
+.cms-inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cms-inline-form .cms-select,
+.cms-inline-form .cms-input {
+  width: auto;
+  min-width: 120px;
+  padding: 6px 10px;
+  font-size: 0.8125rem;
+}
+
+.cms-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.cms-filter-bar .cms-field {
+  flex: 1 1 180px;
+}
+
+.cms-empty-state {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--cms-slate-500);
+  font-size: 0.875rem;
+  border: 1px dashed var(--cms-slate-200);
+  border-radius: var(--cms-radius-md);
+}
+
+.cms-hours-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.cms-hours-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+@media (max-width: 639px) {
+  .cms-hours-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.cms-phase-banner {
+  padding: 12px 16px;
+  border-radius: var(--cms-radius-md);
+  border: 1px solid rgba(37, 132, 181, 0.25);
+  background: rgba(37, 132, 181, 0.06);
+  font-size: 0.8125rem;
+  color: var(--cms-navy);
+}
+
+.cms-code-meta {
+  font-family: var(--cms-font-mono);
+  font-size: 0.75rem;
+  color: var(--cms-slate-500);
+}
+
+/* ==========================================================================
+   Phase 5 EMR, Vitals Comparison, Lab Flags & Manual-Refresh Inbox Styles
+   ========================================================================== */
+
+.cms-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 0 18px;
+  border-bottom: 1px solid var(--cms-slate-200);
+  margin-bottom: 18px;
+}
+
+.cms-subtab {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: var(--cms-radius-sm);
+  border: 1px solid var(--cms-slate-200);
+  background: var(--cms-white);
+  color: var(--cms-slate-600);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cms-subtab:hover {
+  border-color: var(--cms-blue);
+  color: var(--cms-navy);
+}
+
+.cms-subtab.is-active {
+  background: var(--cms-navy);
+  border-color: var(--cms-navy);
+  color: var(--cms-white);
+  font-weight: 600;
+}
+
+.cms-fieldset {
+  border: 1px solid var(--cms-slate-200);
+  border-radius: var(--cms-radius-md);
+  padding: 14px 16px;
+}
+
+.cms-vitals-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .cms-vitals-inputs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cms-visit-card {
+  border: 1px solid var(--cms-slate-200);
+  border-radius: var(--cms-radius-md);
+  background: var(--cms-white);
+  padding: 18px;
+}
+
+.cms-badge-locked {
+  background: rgba(21, 59, 91, 0.1);
+  color: var(--cms-navy);
+}
+
+.cms-dl-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 10px 18px;
+}
+
+@media (min-width: 768px) {
+  .cms-dl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cms-dl-grid dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--cms-slate-500);
+  margin-bottom: 2px;
+}
+
+.cms-dl-grid dd {
+  font-size: 0.875rem;
+  color: var(--cms-navy);
+  white-space: pre-line;
+}
+
+.cms-addendum-list {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--cms-slate-200);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cms-addendum-item {
+  padding: 10px 12px;
+  border-radius: var(--cms-radius-sm);
+  border-inline-start: 3px solid var(--cms-teal);
+  background: var(--cms-canvas);
+  font-size: 0.875rem;
+}
+
+.cms-addendum-form {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cms-slate-100);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cms-delta-up {
+  color: #92400E;
+  font-weight: 700;
+}
+
+.cms-delta-down {
+  color: var(--cms-teal-dark);
+  font-weight: 700;
+}
+
+.cms-flag-normal {
+  background: var(--cms-success-bg);
+  color: var(--cms-success-text);
+}
+
+.cms-flag-high,
+.cms-flag-low {
+  background: var(--cms-warn-bg);
+  color: var(--cms-warn-text);
+}
+
+.cms-flag-critical {
+  background: var(--cms-danger-bg);
+  color: var(--cms-danger-text);
+}
+
+.cms-rx-input-table .cms-input {
+  min-width: 110px;
+  padding: 7px 9px;
+  font-size: 0.8125rem;
+}
+
+.cms-inbox-grid {
+  display: grid;
+  gap: 18px;
+}
+
+@media (min-width: 960px) {
+  .cms-inbox-grid {
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.cms-inbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cms-inbox-item {
+  display: block;
+  padding: 12px;
+  border-radius: var(--cms-radius-sm);
+  border: 1px solid var(--cms-slate-200);
+  background: var(--cms-white);
+}
+
+.cms-inbox-item.is-active {
+  border-color: var(--cms-navy);
+  background: rgba(21, 59, 91, 0.04);
+}
+
+.cms-msg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 440px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.cms-msg-item {
+  padding: 12px 14px;
+  border-radius: var(--cms-radius-md);
+  border: 1px solid var(--cms-slate-200);
+  background: var(--cms-canvas);
+  font-size: 0.875rem;
+  white-space: pre-line;
+}
+
+/* Phase 6 Patient Portal Styles */
+.cms-msg-item.is-mine {
+  border-color: rgba(37, 132, 181, 0.35);
+  background: rgba(37, 132, 181, 0.06);
+}
+
+.cms-consent-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cms-consent-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--cms-slate-200);
+  border-radius: var(--cms-radius-md);
+  background: var(--cms-canvas);
+}

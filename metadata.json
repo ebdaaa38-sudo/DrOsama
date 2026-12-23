@@ -1,0 +1,6 @@
+{
+  "name": "Dr. Osama El-Gebaly Clinic",
+  "description": "Internal medicine clinic website, electronic medical record (EMR) dashboard, appointment scheduler, and patient portal for Dr. Osama El-Gebaly Clinic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
